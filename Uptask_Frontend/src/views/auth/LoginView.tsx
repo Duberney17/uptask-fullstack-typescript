@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import AuthCard from '@/components/auth/AuthCard'
 import FormField from '@/components/auth/FormField'
@@ -20,13 +20,18 @@ export default function LoginView() {
     formState: { errors },
   } = useForm<UserLoginForm>({ defaultValues: initialValues })
 
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+
   const mutation = useMutation({
     mutationFn: login,
     onError: (error) => {
       toast.error(error.message)
     },
     onSuccess: ({ message }) => {
+      queryClient.removeQueries({ queryKey: ['user'] })
       toast.success(message)
+      navigate('/')
     },
   })
 

@@ -17,6 +17,14 @@ export type ForgotPasswordForm = Pick<Auth, 'email'>
 export type NewPasswordForm = Pick<Auth, 'password' | 'password_confirmation'>
 export type ConfirmToken = Pick<Auth, 'token'>
 
+export const userSchema = z.object({
+  _id: z.string(),
+  name: z.string(),
+  email: z.string(),
+})
+
+export type User = z.infer<typeof userSchema>
+
 export const messageResponseSchema = z.object({
   message: z.string(),
 })

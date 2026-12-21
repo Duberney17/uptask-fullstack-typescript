@@ -167,18 +167,18 @@
 - **Dónde se practica:** `layouts/AuthLayout.tsx`, `views/auth/*` (Login, Register, ConfirmAccount, RequestNewCode, ForgotPassword, NewPassword), `components/auth/*` (PinInput, AuthCard, FormField, SubmitButton), `api/AuthAPI.ts`, esquemas de auth en `types/index.ts`.
 - **Conexiones:** llama a `/api/auth/*` (sub-habilidades 16 y 17). El login recibe el JWT pero todavía no lo guarda: eso es la sub-habilidad 20.
 
-#### 19. Proteger la API (middleware de autenticación) — FALTA
+#### 19. Proteger la API (middleware de autenticación) — HECHO
 - **Para qué:** que solo los usuarios con sesión iniciada usen la API de proyectos y tareas.
 - **Conceptos clave:** leer `Authorization: Bearer <token>` · `jwt.verify` · dejar `req.user` (el mismo patrón que `req.project`) · 401 frente a 403.
 - **Herramientas:** jsonwebtoken, middleware de Express.
-- **Dónde se practica:** `middleware/auth.ts`, `projectRouter.ts` (`router.use(authenticate)`).
+- **Dónde se practica:** `middleware/auth.ts` (`authenticate`), `projectRouter.ts` (`router.use(authenticate)`), `authRouter.ts` (`GET /api/auth/user`, devuelve quién es el dueño del token).
 - **Conexiones:** se ejecuta antes del sub-habilidad 5 en cada ruta protegida.
 
-#### 20. Manejar la sesión en el frontend (token, interceptor, rutas protegidas) — FALTA
+#### 20. Manejar la sesión en el frontend (token, interceptor, rutas protegidas) — HECHO
 - **Para qué:** guardar el JWT, enviarlo en cada petición, saber quién está conectado, bloquear el acceso a `AppLayout` sin sesión y cerrar sesión.
 - **Conceptos clave:** **interceptor de axios** (agrega el token a todas las peticiones) · `useQuery(['user'])` como fuente de "¿quién soy?" · `<Navigate>` si no hay sesión · cerrar sesión = borrar el token y la caché.
 - **Herramientas:** axios interceptors, React Query, React Router, `localStorage`.
-- **Dónde se practica:** `lib/axios.ts`, `hooks/useAuth.ts`, `layouts/AppLayout.tsx`, `components/NavMenu.tsx` (hoy "Hola: Usuario" está fijo y "Cerrar Sesión" no hace nada).
+- **Dónde se practica:** `lib/axios.ts` (interceptor), `api/AuthAPI.ts` (`login` guarda el token, `getUser`), `hooks/useAuth.ts`, `layouts/AppLayout.tsx` (`<Navigate>` al login), `components/NavMenu.tsx` (nombre del usuario y cerrar sesión), `views/auth/LoginView.tsx` (redirige al dashboard), `main.tsx` (un solo `ToastContainer`).
 - **Conexiones:** cierra el ciclo con el sub-habilidad 19: el token viaja del frontend al middleware del backend.
 
 #### 21. Autorizar acciones según el rol (manager) — FALTA

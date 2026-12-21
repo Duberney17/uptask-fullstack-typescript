@@ -1,8 +1,24 @@
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react'
 import { Bars3Icon } from '@heroicons/react/20/solid'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useQueryClient } from '@tanstack/react-query'
+import { AUTH_TOKEN_KEY } from '@/lib/axios'
+import type { User } from '@/types'
 
-export default function NavMenu() {
+type NavMenuProps = {
+  name: User['name']
+}
+
+export default function NavMenu({ name }: NavMenuProps) {
+  const queryClient = useQueryClient()
+  const navigate = useNavigate()
+
+  const logout = () => {
+    localStorage.removeItem(AUTH_TOKEN_KEY)
+    queryClient.clear()
+    navigate('/auth/login')
+  }
+
   return (
     <Popover className="relative">
       <PopoverButton className="inline-flex items-center gap-x-1 text-sm font-semibold leading-6 p-1 rounded-lg bg-purple-400 cursor-pointer focus:outline-none">
@@ -15,7 +31,7 @@ export default function NavMenu() {
       >
         {({ close }) => (
           <div className="w-full lg:w-56 shrink rounded-xl bg-white p-4 text-sm font-semibold leading-6 text-gray-900 shadow-lg ring-1 ring-gray-900/5">
-            <p className="text-center">Hola: Usuario</p>
+            <p className="text-center">Hola: {name}</p>
             <Link
               to="/profile"
               className="block p-2 hover:text-purple-950"
@@ -33,7 +49,10 @@ export default function NavMenu() {
             <button
               className="block p-2 hover:text-purple-950 cursor-pointer"
               type="button"
-              onClick={() => close()}
+              onClick={() => {
+                close()
+                logout()
+              }}
             >
               Cerrar Sesión
             </button>

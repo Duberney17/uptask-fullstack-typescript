@@ -6,8 +6,11 @@ import { handleInputErrors } from "../middleware/validation";
 import { projectExists } from "../middleware/project";
 import { taskExists, taskBelongsToProject } from "../middleware/task";
 import { taskStatus } from "../models/Task";
+import { authenticate } from "../middleware/auth";
 
 const router = Router();
+
+router.use(authenticate);
 
 const validateProjectId = param('id').isMongoId().withMessage('Invalid project ID');
 

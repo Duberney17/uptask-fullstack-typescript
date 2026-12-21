@@ -1,8 +1,9 @@
 import { isAxiosError } from 'axios'
-import api from '@/lib/axios'
+import api, { AUTH_TOKEN_KEY } from '@/lib/axios'
 import {
   loginResponseSchema,
   messageResponseSchema,
+  userSchema,
   type ConfirmToken,
   type ForgotPasswordForm,
   type NewPasswordForm,
@@ -61,6 +62,7 @@ export async function login(formData: UserLoginForm) {
     if (!result.success) {
       throw new Error('La respuesta del servidor no es válida')
     }
+    localStorage.setItem(AUTH_TOKEN_KEY, result.data.token)
     return result.data
   } catch (error) {
     throw toApiError(error, 'Hubo un error al iniciar sesión')
@@ -96,5 +98,18 @@ export async function updatePasswordWithToken({ formData, token }: UpdatePasswor
     return parseMessage(data)
   } catch (error) {
     throw toApiError(error, 'Hubo un error al actualizar el password')
+  }
+}
+
+export async function getUser() {
+  try {
+    const { data } = await api.get('/auth/user')
+    const result = userSchema.safeParse(data)
+    if (!result.success) {
+      throw new Error('La respuesta del servidor no es válida')
+    }
+    return result.data
+  } catch (error) {
+    throw toApiError(error, 'Hubo un error al obtener el usuario')
   }
 }

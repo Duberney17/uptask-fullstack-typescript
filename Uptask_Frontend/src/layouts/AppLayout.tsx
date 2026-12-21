@@ -1,14 +1,24 @@
-import { Outlet } from 'react-router-dom'
-import { ToastContainer } from 'react-toastify'
+import { Navigate, Outlet } from 'react-router-dom'
 import NavMenu from '@/components/NavMenu'
+import { useAuth } from '@/hooks/useAuth'
 
 export default function AppLayout() {
+  const { data, isLoading, isError } = useAuth()
+
+  if (isLoading) {
+    return <p className="py-20 text-center text-gray-500">Cargando...</p>
+  }
+
+  if (isError || !data) {
+    return <Navigate to="/auth/login" replace />
+  }
+
   return (
     <div className="min-h-screen flex flex-col bg-gray-100">
       <header className="bg-gray-800 py-5">
         <div className="max-w-7xl mx-auto px-5 flex items-center justify-between">
           <h1 className="text-4xl font-black text-white">UpTask</h1>
-          <NavMenu />
+          <NavMenu name={data.name} />
         </div>
       </header>
 
@@ -21,8 +31,6 @@ export default function AppLayout() {
           Todos los derechos reservados {new Date().getFullYear()}
         </p>
       </footer>
-
-      <ToastContainer pauseOnHover={false} pauseOnFocusLoss={false} />
     </div>
   )
 }
