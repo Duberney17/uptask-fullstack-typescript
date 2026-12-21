@@ -145,11 +145,12 @@
 
 ### Bloque C — Lo que falta (orden estimado del curso)
 
-#### 16. Registrar usuarios de forma segura y confirmar cuentas — FALTA
+#### 16. Registrar usuarios de forma segura y confirmar cuentas — HECHO
 - **Para qué:** crear usuarios con la contraseña segura y la cuenta confirmada por email.
 - **Conceptos clave:** **hash con bcrypt** (no se puede revertir) · modelo `User` (`confirmed`) · modelo `Token` de un solo uso que expira · enviar emails.
 - **Herramientas:** bcrypt · Nodemailer + Mailtrap (bandeja de correo falsa para pruebas).
-- **Dónde se practicará (archivos nuevos):** `models/User.ts`, `models/Token.ts`, `routes/authRouter.ts`, `controllers/AuthController.ts`, `utils/` (token, hash), `emails/AuthEmail.ts`, `config/nodemailer.ts`.
+- **Dónde se practica:** `src/models/User.ts`, `src/models/Token.ts` (TTL de 10 min), `src/utils/auth.ts` (`hashPassword`), `src/utils/token.ts` (`crypto.randomInt`), `src/config/nodemailer.ts`, `src/emails/AuthEmail.ts`, `src/controllers/AuthController.ts`, `src/routes/authRouter.ts` (`POST /api/auth/create-account`, `POST /api/auth/confirm-account`).
+- **Nota:** en esta red los puertos SMTP 2525 y 25 están bloqueados; se usa **587**. Nodemon no recarga el `.env`: reiniciar el backend al cambiarlo.
 - **Conexiones:** nuevo router `/api/auth` en `server.ts`. Lo consumirá `AuthAPI` (sub-habilidad 18).
 
 #### 17. Iniciar sesión y recuperar el acceso (JWT) — FALTA
