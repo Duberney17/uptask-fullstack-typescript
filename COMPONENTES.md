@@ -181,10 +181,11 @@
 - **Dónde se practica:** `lib/axios.ts` (interceptor), `api/AuthAPI.ts` (`login` guarda el token, `getUser`), `hooks/useAuth.ts`, `layouts/AppLayout.tsx` (`<Navigate>` al login), `components/NavMenu.tsx` (nombre del usuario y cerrar sesión), `views/auth/LoginView.tsx` (redirige al dashboard), `main.tsx` (un solo `ToastContainer`).
 - **Conexiones:** cierra el ciclo con el sub-habilidad 19: el token viaja del frontend al middleware del backend.
 
-#### 21. Autorizar acciones según el rol (manager) — FALTA
+#### 21. Autorizar acciones según el rol (manager) — HECHO
 - **Para qué:** que cada usuario vea **solo sus proyectos** y que solo el manager pueda editarlos o eliminarlos.
 - **Conceptos clave:** **autenticación (quién eres) frente a autorización (qué puedes hacer)** · campo `manager` en `Project` · filtrar las consultas por `req.user` · comprobar permisos en el backend **y** ocultar botones en el frontend.
-- **Dónde se practica:** `models/Project.ts`, `projectController`, middleware de permisos, `ProjectCard` / `TaskCard` (opciones según el rol).
+- **Dónde se practica:** `models/Project.ts` (`manager`), `projectController` (asignar, filtrar y 403), `utils/project.ts` (`isManager`), `middleware/project.ts` (`hasProjectAccess`, `isProjectManager`), `projectRouter.ts`; en el frontend `utils/index.ts`, `ProjectCard`, `ProjectDetailsView`, `TaskList` y `TaskCard` (prop `canEdit`).
+- **Regla clave:** el backend protege (403); el frontend solo oculta botones.
 - **Conexiones:** usa `req.user` (sub-habilidad 19) y el usuario de `useAuth` (sub-habilidad 20).
 
 #### 22. Colaboración en equipo y permisos — FALTA

@@ -1,4 +1,4 @@
-import type { Task } from '@/types'
+import type { Project, Task, User } from '@/types'
 
 export const statusTranslations: Record<Task['status'], string> = {
   pending: 'Pendiente',
@@ -14,3 +14,5 @@ export function formatDate(isoString: string) {
     timeStyle: 'short',
   }).format(new Date(isoString))
 }
+
+export const isManager = (managerId: Project['manager'], userId: User['_id']) => managerId === userId

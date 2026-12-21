@@ -3,7 +3,7 @@ import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/projectController";
 import { TaskController } from "../controllers/taskController";
 import { handleInputErrors } from "../middleware/validation";
-import { projectExists } from "../middleware/project";
+import { projectExists, hasProjectAccess, isProjectManager } from "../middleware/project";
 import { taskExists, taskBelongsToProject } from "../middleware/task";
 import { taskStatus } from "../models/Task";
 import { authenticate } from "../middleware/auth";
@@ -55,10 +55,12 @@ router.delete('/:id',
 );
 
 router.param('projectID', projectExists);
+router.param('projectID', hasProjectAccess);
 router.param('taskID', taskExists);
 router.param('taskID', taskBelongsToProject);
 
 router.post('/:projectID/tasks',
+    isProjectManager,
     validateTaskBody,
     handleInputErrors,
     TaskController.createTask
@@ -73,12 +75,14 @@ router.get('/:projectID/tasks/:taskID',
 );
 
 router.put('/:projectID/tasks/:taskID',
+    isProjectManager,
     validateTaskBody,
     handleInputErrors,
     TaskController.updateTask
 );
 
 router.delete('/:projectID/tasks/:taskID',
+    isProjectManager,
     TaskController.deleteTask
 );
 

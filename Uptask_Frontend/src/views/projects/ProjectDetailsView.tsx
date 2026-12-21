@@ -6,11 +6,14 @@ import AddTaskModal from '@/components/tasks/AddTaskModal'
 import EditTaskModal from '@/components/tasks/EditTaskModal'
 import TaskDetailsModal from '@/components/tasks/TaskDetailsModal'
 import TaskList from '@/components/tasks/TaskList'
+import { useAuth } from '@/hooks/useAuth'
+import { isManager } from '@/utils'
 
 export default function ProjectDetailsView() {
   const { projectId } = useParams()
 
   const [, setSearchParams] = useSearchParams()
+  const { data: user } = useAuth()
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['project', projectId],
@@ -35,6 +38,8 @@ export default function ProjectDetailsView() {
   }
 
   if (!data) return null
+
+  const canEdit = !!user && isManager(data.manager, user._id)
 
   return (
     <>
@@ -71,17 +76,19 @@ export default function ProjectDetailsView() {
       <div className="mt-8 sm:mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-2xl sm:text-3xl font-black text-gray-800">Tareas</h2>
 
-        <button
-          type="button"
-          onClick={() => setSearchParams({ newTask: 'true' })}
-          className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-purple-500 px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-purple-600 cursor-pointer"
-        >
-          <PlusIcon className="h-5 w-5" />
-          Agregar Tarea
-        </button>
+        {canEdit && (
+          <button
+            type="button"
+            onClick={() => setSearchParams({ newTask: 'true' })}
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-purple-500 px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-purple-600 cursor-pointer"
+          >
+            <PlusIcon className="h-5 w-5" />
+            Agregar Tarea
+          </button>
+        )}
       </div>
 
-      <TaskList tasks={data.tasks} />
+      <TaskList tasks={data.tasks} canEdit={canEdit} />
 
       <AddTaskModal />
       <EditTaskModal />

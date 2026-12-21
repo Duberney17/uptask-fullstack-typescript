@@ -13,9 +13,10 @@ import type { Task } from '@/types'
 
 type TaskCardProps = {
   task: Task
+  canEdit: boolean
 }
 
-export default function TaskCard({ task }: TaskCardProps) {
+export default function TaskCard({ task, canEdit }: TaskCardProps) {
   const [, setSearchParams] = useSearchParams()
 
   const { projectId } = useParams()
@@ -36,7 +37,9 @@ export default function TaskCard({ task }: TaskCardProps) {
     <li className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-200">
       <div className="min-w-0 flex-1">
         <p className="wrap-break-word font-bold text-gray-800">{task.name}</p>
-        <p className="mt-1 wrap-break-word text-sm text-gray-500 line-clamp-3">{task.description}</p>
+        <p className="mt-1 wrap-break-word text-sm text-gray-500 line-clamp-3">
+          {task.description}
+        </p>
       </div>
 
       <Menu as="div" className="relative">
@@ -60,27 +63,31 @@ export default function TaskCard({ task }: TaskCardProps) {
               Ver Tarea
             </button>
           </MenuItem>
-          <MenuItem>
-            <button
-              type="button"
-              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-50 data-focus:text-purple-700 cursor-pointer"
-              onClick={() => setSearchParams({ editTask: task._id })}
-            >
-              <PencilSquareIcon className="h-4 w-4" />
-              Editar Tarea
-            </button>
-          </MenuItem>
-          <div className="my-1 border-t border-gray-100" />
-          <MenuItem>
-            <button
-              type="button"
-              className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-500 data-focus:bg-red-50 cursor-pointer"
-              onClick={() => mutation.mutate({ projectId: projectId!, taskId: task._id })}
-            >
-              <TrashIcon className="h-4 w-4" />
-              Eliminar Tarea
-            </button>
-          </MenuItem>
+          {canEdit && (
+            <>
+              <MenuItem>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-50 data-focus:text-purple-700 cursor-pointer"
+                  onClick={() => setSearchParams({ editTask: task._id })}
+                >
+                  <PencilSquareIcon className="h-4 w-4" />
+                  Editar Tarea
+                </button>
+              </MenuItem>
+              <div className="my-1 border-t border-gray-100" />
+              <MenuItem>
+                <button
+                  type="button"
+                  className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-500 data-focus:bg-red-50 cursor-pointer"
+                  onClick={() => mutation.mutate({ projectId: projectId!, taskId: task._id })}
+                >
+                  <TrashIcon className="h-4 w-4" />
+                  Eliminar Tarea
+                </button>
+              </MenuItem>
+            </>
+          )}
         </MenuItems>
       </Menu>
     </li>

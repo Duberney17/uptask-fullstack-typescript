@@ -12,12 +12,17 @@ import { toast } from 'react-toastify'
 import { deleteProject } from '@/api/ProjectAPI'
 import type { Project } from '@/types'
 
+import { useAuth } from '@/hooks/useAuth'
+import { isManager } from '@/utils'
+
 type ProjectCardProps = {
   project: Project
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   const queryClient = useQueryClient()
+  const { data: user } = useAuth()
+  const canManage = !!user && isManager(project.manager, user._id)
 
   const mutation = useMutation({
     mutationFn: deleteProject,
@@ -38,9 +43,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xl font-bold text-gray-800">
-            {project.projectName}
-          </p>
+          {canManage && (
+            <span className="mb-1 inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600 ring-1 ring-indigo-200">
+              Manager
+            </span>
+          )}
+          <p className="truncate text-xl font-bold text-gray-800">{project.projectName}</p>
           <p className="mt-1 flex items-center gap-1 text-sm text-gray-500">
             <UserIcon className="h-4 w-4" />
             <span className="truncate">{project.clientName}</span>
@@ -67,33 +75,35 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 Ver Proyecto
               </Link>
             </MenuItem>
-            <MenuItem>
-              <Link
-                to={`/projects/${project._id}/edit`}
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-50 data-focus:text-purple-700"
-              >
-                <PencilSquareIcon className="h-4 w-4" />
-                Editar Proyecto
-              </Link>
-            </MenuItem>
-            <div className="my-1 border-t border-gray-100" />
-            <MenuItem>
-              <button
-                type="button"
-                className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-500 data-focus:bg-red-50 cursor-pointer"
-                onClick={() => mutation.mutate(project._id)}
-              >
-                <TrashIcon className="h-4 w-4" />
-                Eliminar Proyecto
-              </button>
-            </MenuItem>
+            {canManage && (
+              <>
+                <MenuItem>
+                  <Link
+                    to={`/projects/${project._id}/edit`}
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-50 data-focus:text-purple-700"
+                  >
+                    <PencilSquareIcon className="h-4 w-4" />
+                    Editar Proyecto
+                  </Link>
+                </MenuItem>
+                <div className="my-1 border-t border-gray-100" />
+                <MenuItem>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-2 px-4 py-2 text-sm text-red-500 data-focus:bg-red-50 cursor-pointer"
+                    onClick={() => mutation.mutate(project._id)}
+                  >
+                    <TrashIcon className="h-4 w-4" />
+                    Eliminar Proyecto
+                  </button>
+                </MenuItem>
+              </>
+            )}
           </MenuItems>
         </Menu>
       </div>
 
-      <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">
-        {project.description}
-      </p>
+      <p className="mt-5 line-clamp-3 text-sm leading-6 text-gray-600">{project.description}</p>
     </li>
   )
 }

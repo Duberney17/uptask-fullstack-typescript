@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { isValidObjectId } from "mongoose";
 import Project, { IProject } from "../models/Project";
+import { isManager } from "../utils/project";
 
 declare global {
     namespace Express {
@@ -32,4 +33,22 @@ export const projectExists = async (req: Request, res: Response, next: NextFunct
         console.error(error);
         res.status(500).json({ error: 'Error validating the project' });
     }
+};
+
+export const hasProjectAccess = (req: Request, res: Response, next: NextFunction) => {
+    if (!isManager(req.project, req.user!._id)) {
+        res.status(403).json({ error: 'No tienes acceso a este proyecto' });
+        return;
+    }
+
+    next();
+};
+
+export const isProjectManager = (req: Request, res: Response, next: NextFunction) => {
+    if (!isManager(req.project, req.user!._id)) {
+        res.status(403).json({ error: 'Solo el manager puede realizar esta acción' });
+        return;
+    }
+
+    next();
 };

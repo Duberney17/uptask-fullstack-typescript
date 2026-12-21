@@ -3,6 +3,7 @@ import type { Task } from '@/types'
 
 type TaskListProps = {
   tasks: Task[]
+  canEdit: boolean
 }
 
 const statusColumns: { status: Task['status']; label: string; color: string }[] = [
@@ -13,7 +14,7 @@ const statusColumns: { status: Task['status']; label: string; color: string }[] 
   { status: 'completed', label: 'Completado', color: 'border-t-emerald-500' },
 ]
 
-export default function TaskList({ tasks }: TaskListProps) {
+export default function TaskList({ tasks, canEdit }: TaskListProps) {
   return (
     <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
       {statusColumns.map(({ status, label, color }) => {
@@ -36,7 +37,7 @@ export default function TaskList({ tasks }: TaskListProps) {
                   No hay tareas
                 </li>
               ) : (
-                tasksInColumn.map((task) => <TaskCard key={task._id} task={task} />)
+                tasksInColumn.map((task) => <TaskCard key={task._id} task={task} canEdit={canEdit} />)
               )}
             </ul>
           </div>

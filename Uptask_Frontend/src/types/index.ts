@@ -75,6 +75,7 @@ export const projectSchema = z.object({
   projectName: z.string(),
   clientName: z.string(),
   description: z.string(),
+  manager: z.string(),
 })
 
 export type Project = z.infer<typeof projectSchema>
