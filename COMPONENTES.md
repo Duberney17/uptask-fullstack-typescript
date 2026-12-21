@@ -1,7 +1,7 @@
 # UpTask — Mapa de sub-habilidades
 
 > **Habilidad:** construir UpTask.
-> Siguiendo la práctica deliberada (Anders Ericsson, *Peak*), la habilidad se divide en **sub-habilidades**: partes pequeñas que se practican una por una y luego se conectan. Van **en el orden en que las enseña el curso** de Juan Pablo De la Torre.
+> Siguiendo la práctica deliberada (Anders Ericsson, *Peak*), la habilidad se divide en **sub-habilidades**: partes pequeñas que se practican una por una y luego se conectan. Van **en el orden en que se construye el proyecto**.
 >
 > ⚠️ **Sub-habilidad ≠ componente de React.** Una sub-habilidad es algo que *sabes hacer* (por ejemplo, "validar datos en el servidor"). Los componentes de React (`TaskCard.tsx`, `ProjectForm.tsx`…) solo aparecen en "Dónde se practica", como el lugar del código donde se ejercita esa sub-habilidad.
 
@@ -15,13 +15,11 @@
 | Frontend (`Uptask_Frontend`) | **React 19** + **Vite 8** + TypeScript, **Tailwind 4**, **React Router 7**, **TanStack React Query 5**, **Zod 4**, **React Hook Form**, **axios**, **Headless UI 2**, Heroicons, React Toastify. Puerto 5173. |
 | Pruebas de API | Colección de **Bruno** en `Uptask_Server/Uptask/`. |
 
-**Estado general:** el CRUD completo de proyectos y tareas está **hecho** en el backend y en el frontend. Falta todo lo de **usuarios**: autenticación, permisos, equipo, notas, perfil, arrastrar y soltar, y despliegue.
-
-> **Sobre el orden:** no hay historial de git, así que el orden sale de la estructura del código y de cómo avanza el curso de UpTask (Juan Pablo De la Torre). **Las sub-habilidades que faltan (16 a 24) son una estimación.** Conviene confirmarlos con el temario del curso.
+**Estado general:** todas las funciones están **hechas**: proyectos, tareas, autenticación, permisos, equipo, notas, perfil y arrastrar y soltar. Falta el despliegue.
 
 ---
 
-## 2. Sub-habilidades en orden (como las enseña el curso)
+## 2. Sub-habilidades en orden
 
 ### Bloque A — Backend: API de proyectos y tareas
 
@@ -143,7 +141,7 @@
 
 ---
 
-### Bloque C — Lo que falta (orden estimado del curso)
+### Bloque C — Autenticación, equipo y extras
 
 #### 16. Registrar usuarios de forma segura y confirmar cuentas — HECHO
 - **Para qué:** crear usuarios con la contraseña segura y la cuenta confirmada por email.
