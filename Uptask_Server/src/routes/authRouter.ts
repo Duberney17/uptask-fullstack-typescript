@@ -79,4 +79,23 @@ router.get('/user',
     AuthController.user
 );
 
+router.put('/profile',
+    authenticate,
+    body('name')
+        .trim()
+        .notEmpty().withMessage('El nombre es obligatorio'),
+    validateEmail,
+    handleInputErrors,
+    AuthController.updateProfile
+);
+
+router.post('/update-password',
+    authenticate,
+    body('current_password')
+        .notEmpty().withMessage('El password actual es obligatorio'),
+    validateNewPassword,
+    handleInputErrors,
+    AuthController.updateCurrentUserPassword
+);
+
 export default router;

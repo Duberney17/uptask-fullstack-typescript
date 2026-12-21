@@ -8,7 +8,9 @@ import {
   type ForgotPasswordForm,
   type NewPasswordForm,
   type RequestConfirmationCodeForm,
+  type UpdateCurrentUserPasswordForm,
   type UserLoginForm,
+  type UserProfileForm,
   type UserRegistrationForm,
 } from '@/types'
 
@@ -111,5 +113,23 @@ export async function getUser() {
     return result.data
   } catch (error) {
     throw toApiError(error, 'Hubo un error al obtener el usuario')
+  }
+}
+
+export async function updateProfile(formData: UserProfileForm) {
+  try {
+    const { data } = await api.put('/auth/profile', formData)
+    return parseMessage(data)
+  } catch (error) {
+    throw toApiError(error, 'Hubo un error al actualizar el perfil')
+  }
+}
+
+export async function changePassword(formData: UpdateCurrentUserPasswordForm) {
+  try {
+    const { data } = await api.post('/auth/update-password', formData)
+    return parseMessage(data)
+  } catch (error) {
+    throw toApiError(error, 'Hubo un error al cambiar el password')
   }
 }

@@ -211,4 +211,50 @@ export class AuthController {
     static user = async (req: Request, res: Response) => {
         res.json(req.user);
     };
+
+    static updateProfile = async (req: Request, res: Response) => {
+        try {
+            const name = req.body.name.trim();
+            const email = req.body.email.toLowerCase().trim();
+
+            const emailInUse = await User.findOne({ email, _id: { $ne: req.user!._id } });
+            if (emailInUse) {
+                res.status(409).json({ error: 'Ese email ya está registrado' });
+                return;
+            }
+
+            await User.updateOne({ _id: req.user!._id }, { name, email });
+
+            res.status(200).json({ message: 'Perfil actualizado correctamente' });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error al actualizar el perfil' });
+        }
+    };
+
+    static updateCurrentUserPassword = async (req: Request, res: Response) => {
+        try {
+            const { current_password, password } = req.body;
+
+            const user = await User.findById(req.user!._id);
+            if (!user) {
+                res.status(404).json({ error: 'Usuario no encontrado' });
+                return;
+            }
+
+            const isPasswordCorrect = await checkPassword(current_password, user.password);
+            if (!isPasswordCorrect) {
+                res.status(401).json({ error: 'El password actual es incorrecto' });
+                return;
+            }
+
+            user.password = await hashPassword(password);
+            await user.save();
+
+            res.status(200).json({ message: 'Password actualizado correctamente' });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error al actualizar el password' });
+        }
+    };
 }
