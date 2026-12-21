@@ -153,11 +153,11 @@
 - **Nota:** en esta red los puertos SMTP 2525 y 25 están bloqueados; se usa **587**. Nodemon no recarga el `.env`: reiniciar el backend al cambiarlo.
 - **Conexiones:** nuevo router `/api/auth` en `server.ts`. Lo consumirá `AuthAPI` (sub-habilidad 18).
 
-#### 17. Iniciar sesión y recuperar el acceso (JWT) — FALTA
+#### 17. Iniciar sesión y recuperar el acceso (JWT) — HECHO
 - **Para qué:** iniciar sesión y recuperar el acceso.
 - **Conceptos clave:** `bcrypt.compare` · **JWT** (firmado, se puede leer pero no falsificar; nunca lleva secretos) · reutilizar el modelo `Token` para el *reset*.
 - **Herramientas:** jsonwebtoken.
-- **Dónde se practica:** `AuthController`, `utils/jwt.ts`, `.env` (`JWT_SECRET`).
+- **Dónde se practica:** `src/utils/jwt.ts` (`generateJWT`, expira en 7 días), `src/utils/auth.ts` (`checkPassword`), `src/controllers/AuthController.ts` (`login`, `requestConfirmationCode`, `forgotPassword`, `validateToken`, `updatePasswordWithToken`), `src/routes/authRouter.ts` (`/login`, `/request-code`, `/forgot-password`, `/validate-token`, `/update-password/:token`), `src/emails/AuthEmail.ts`, `.env` (`JWT_SECRET`).
 - **Conexiones:** el login devuelve el JWT, que guardará el frontend (sub-habilidad 20).
 
 #### 18. Construir el flujo de autenticación en la interfaz — FALTA
