@@ -2,6 +2,7 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
+import { useDraggable } from '@dnd-kit/core'
 import {
   EllipsisVerticalIcon,
   EyeIcon,
@@ -19,6 +20,14 @@ type TaskCardProps = {
 export default function TaskCard({ task, canEdit }: TaskCardProps) {
   const [, setSearchParams] = useSearchParams()
 
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: task._id,
+  })
+
+  const dragStyle = transform
+    ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` }
+    : undefined
+
   const { projectId } = useParams()
   const queryClient = useQueryClient()
 
@@ -34,7 +43,15 @@ export default function TaskCard({ task, canEdit }: TaskCardProps) {
   })
 
   return (
-    <li className="flex items-start gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-200">
+    <li
+      ref={setNodeRef}
+      style={dragStyle}
+      {...listeners}
+      {...attributes}
+      className={`flex touch-manipulation cursor-grab items-start gap-3 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-200 ${
+        isDragging ? 'relative z-50 cursor-grabbing shadow-xl ring-2 ring-fuchsia-400' : ''
+      }`}
+    >
       <div className="min-w-0 flex-1">
         <p className="wrap-break-word font-bold text-gray-800">{task.name}</p>
         <p className="mt-1 wrap-break-word text-sm text-gray-500 line-clamp-3">

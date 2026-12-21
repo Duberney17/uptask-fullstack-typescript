@@ -194,7 +194,7 @@
 - **Dónde se practica:** `routes` y `controllers` de equipo, vistas de equipo, `TaskDetailsModal` (historial).
 - **Conexiones:** amplía el sub-habilidad 21. Las tareas registran `req.user` al cambiar de estado.
 
-#### 23. Notas, perfil y arrastrar y soltar — PARCIAL (notas y perfil hechos)
+#### 23. Notas, perfil y arrastrar y soltar — HECHO
 - **Para qué:** notas dentro de cada tarea; editar el perfil y cambiar la contraseña; mover tareas entre columnas arrastrándolas.
 - **Conceptos clave:** otro recurso anidado (notas, con el patrón de las tareas) · pedir la contraseña antes de acciones peligrosas · **actualización optimista** en React Query (`setQueryData`) para que el arrastre se vea al instante.
 - **Herramientas:** dnd-kit.

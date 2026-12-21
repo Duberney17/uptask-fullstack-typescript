@@ -116,6 +116,8 @@ export const projectDetailsSchema = projectSchema.extend({
   tasks: z.array(taskSchema),
 })
 
+export type ProjectDetails = z.infer<typeof projectDetailsSchema>
+
 export type ProjectFormData = Pick<Project, 'projectName' | 'clientName' | 'description'>
 
 export const dashboardProjectSchema = z.array(projectSchema)
