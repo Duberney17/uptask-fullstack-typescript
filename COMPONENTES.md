@@ -160,12 +160,12 @@
 - **Dónde se practica:** `src/utils/jwt.ts` (`generateJWT`, expira en 7 días), `src/utils/auth.ts` (`checkPassword`), `src/controllers/AuthController.ts` (`login`, `requestConfirmationCode`, `forgotPassword`, `validateToken`, `updatePasswordWithToken`), `src/routes/authRouter.ts` (`/login`, `/request-code`, `/forgot-password`, `/validate-token`, `/update-password/:token`), `src/emails/AuthEmail.ts`, `.env` (`JWT_SECRET`).
 - **Conexiones:** el login devuelve el JWT, que guardará el frontend (sub-habilidad 20).
 
-#### 18. Construir el flujo de autenticación en la interfaz — FALTA
+#### 18. Construir el flujo de autenticación en la interfaz — HECHO
 - **Para qué:** pantallas de registro, login, confirmar cuenta (PIN), pedir un código nuevo, olvidé mi contraseña y nueva contraseña.
-- **Conceptos clave:** un segundo layout (`AuthLayout`) en el router · input de PIN · el mismo patrón de formulario + mutación.
-- **Herramientas:** React Hook Form, React Query, una librería de PIN input.
-- **Dónde se practicará (archivos nuevos):** `layouts/AuthLayout.tsx`, `views/auth/*`, `api/AuthAPI.ts`, esquemas de auth en `types/`.
-- **Conexiones:** llama a `/api/auth/*` (sub-habilidades 16 y 17).
+- **Conceptos clave:** un segundo layout (`AuthLayout`) en el router · input de PIN que se envía solo al completarse · `watch` para comparar las dos contraseñas · pantalla en dos pasos con `useState` (validar el código → nuevo password).
+- **Herramientas:** React Hook Form, React Query, React Toastify. El PIN es un componente propio, sin librería.
+- **Dónde se practica:** `layouts/AuthLayout.tsx`, `views/auth/*` (Login, Register, ConfirmAccount, RequestNewCode, ForgotPassword, NewPassword), `components/auth/*` (PinInput, AuthCard, FormField, SubmitButton), `api/AuthAPI.ts`, esquemas de auth en `types/index.ts`.
+- **Conexiones:** llama a `/api/auth/*` (sub-habilidades 16 y 17). El login recibe el JWT pero todavía no lo guarda: eso es la sub-habilidad 20.
 
 #### 19. Proteger la API (middleware de autenticación) — FALTA
 - **Para qué:** que solo los usuarios con sesión iniciada usen la API de proyectos y tareas.
