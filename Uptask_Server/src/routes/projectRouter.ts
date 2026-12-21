@@ -3,6 +3,7 @@ import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/projectController";
 import { TaskController } from "../controllers/taskController";
 import { TeamController } from "../controllers/TeamController";
+import { NoteController } from "../controllers/NoteController";
 import { handleInputErrors } from "../middleware/validation";
 import { projectExists, hasProjectAccess, isProjectManager } from "../middleware/project";
 import { taskExists, taskBelongsToProject } from "../middleware/task";
@@ -122,6 +123,21 @@ router.delete('/:projectID/team/:userID',
         .isMongoId().withMessage('ID de usuario no válido'),
     handleInputErrors,
     TeamController.removeMemberById
+);
+
+router.post('/:projectID/tasks/:taskID/notes',
+    body('content')
+        .notEmpty().withMessage('El contenido de la nota es obligatorio'),
+    handleInputErrors,
+    NoteController.createNote
+);
+
+router.get('/:projectID/tasks/:taskID/notes',
+    NoteController.getTaskNotes
+);
+
+router.delete('/:projectID/tasks/:taskID/notes/:noteID',
+    NoteController.deleteNote
 );
 
 export default router;

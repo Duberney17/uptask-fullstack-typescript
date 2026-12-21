@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { Types } from "mongoose";
 import Task from "../models/Task";
+import Note from "../models/Note";
 
 export class TaskController {
 
@@ -33,7 +34,8 @@ export class TaskController {
     static getTaskById = async (req: Request, res: Response) => {
         try {
             const task = await Task.findById(req.task._id)
-                .populate({ path: 'completedBy.user', select: '_id name email' });
+                .populate({ path: 'completedBy.user', select: '_id name email' })
+                .populate({ path: 'notes', populate: { path: 'createdBy', select: '_id name email' } });
 
             res.status(200).json(task);
         } catch (error) {
@@ -61,7 +63,11 @@ export class TaskController {
                 task => task.toString() !== req.task._id.toString()
             );
 
-            await Promise.all([req.task.deleteOne(), req.project.save()]);
+            await Promise.all([
+                Note.deleteMany({ task: req.task._id }),
+                req.task.deleteOne(),
+                req.project.save()
+            ]);
 
             res.status(200).json({ message: 'Tarea eliminada correctamente' });
         } catch (error) {

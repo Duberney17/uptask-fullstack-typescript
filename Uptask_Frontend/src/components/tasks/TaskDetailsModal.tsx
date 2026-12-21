@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { getTaskById, updateStatus } from '@/api/TaskAPI'
+import NotesPanel from '@/components/notes/NotesPanel'
 import { formatDate, statusTranslations } from '@/utils'
 import type { Task } from '@/types'
 
@@ -116,6 +117,8 @@ export default function TaskDetailsModal() {
                     </ul>
                   </div>
                 )}
+
+                <NotesPanel notes={data.notes} projectId={projectId!} taskId={data._id} />
               </>
             )}
           </DialogPanel>

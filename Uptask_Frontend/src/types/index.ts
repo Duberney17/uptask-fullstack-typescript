@@ -54,6 +54,18 @@ export const taskSchema = z.object({
 
 export type Task = z.infer<typeof taskSchema>
 
+export const noteSchema = z.object({
+  _id: z.string(),
+  content: z.string(),
+  createdBy: userSchema,
+  task: z.string(),
+  createdAt: z.string(),
+})
+
+export type Note = z.infer<typeof noteSchema>
+
+export type NoteFormData = Pick<Note, 'content'>
+
 export const taskDetailsSchema = taskSchema.extend({
   completedBy: z.array(
     z.object({
@@ -62,6 +74,7 @@ export const taskDetailsSchema = taskSchema.extend({
       status: taskStatusSchema,
     })
   ),
+  notes: z.array(noteSchema),
 })
 
 export type TaskDetails = z.infer<typeof taskDetailsSchema>

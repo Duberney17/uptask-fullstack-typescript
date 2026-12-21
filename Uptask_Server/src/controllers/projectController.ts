@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import Project from "../models/Project";
 import Task from "../models/Task";
+import Note from "../models/Note";
 import { hasAccess, isManager } from "../utils/project";
 
 export class ProjectController {
@@ -99,6 +100,7 @@ export class ProjectController {
             }
 
             await Promise.all([
+                Note.deleteMany({ task: { $in: project.tasks.map(String) } }),
                 Task.deleteMany({ project: project._id }),
                 project.deleteOne()
             ]);
