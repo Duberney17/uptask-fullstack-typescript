@@ -1,0 +1,9 @@
+# Red de seguridad para todo el repositorio (cada proyecto tiene además su propio .gitignore)
+.env
+.env.*
+node_modules
+dist
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,75 @@
+import { Request, Response } from "express";
+import Task from "../models/Task";
+
+export class TaskController {
+
+    static createTask = async (req: Request, res: Response) => {
+        try {
+            const task = new Task(req.body);
+            task.project = req.project._id;
+            req.project.tasks.push(task._id);
+
+            await Promise.all([task.save(), req.project.save()]);
+
+            res.status(201).json({ message: 'Tarea creada correctamente', task });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error creating the task' });
+        }
+    };
+
+    static getProjectTasks = async (req: Request, res: Response) => {
+        try {
+            const tasks = await Task.find({ project: req.project._id });
+
+            res.status(200).json(tasks);
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error getting the tasks' });
+        }
+    };
+
+    static getTaskById = async (req: Request, res: Response) => {
+        res.status(200).json(req.task);
+    };
+
+    static updateTask = async (req: Request, res: Response) => {
+        try {
+            req.task.name        = req.body.name;
+            req.task.description = req.body.description;
+            await req.task.save();
+
+            res.status(200).json({ message: 'Tarea actualizada correctamente', task: req.task });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error updating the task' });
+        }
+    };
+
+    static deleteTask = async (req: Request, res: Response) => {
+        try {
+            req.project.tasks = req.project.tasks.filter(
+                task => task.toString() !== req.task._id.toString()
+            );
+
+            await Promise.all([req.task.deleteOne(), req.project.save()]);
+
+            res.status(200).json({ message: 'Tarea eliminada correctamente' });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error deleting the task' });
+        }
+    };
+
+    static updateStatus = async (req: Request, res: Response) => {
+        try {
+            req.task.status = req.body.status;
+            await req.task.save();
+
+            res.status(200).json({ message: 'Estado de la tarea actualizado correctamente', task: req.task });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error updating the task status' });
+        }
+    };
+}

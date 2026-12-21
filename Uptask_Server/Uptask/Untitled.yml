@@ -1,0 +1,23 @@
+info:
+  name: Untitled
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:7000/api/projects/6b04f60e0ef57853088be341/task
+  body:
+    type: json
+    data: |-
+      {
+        "name":"nada",
+        "description": "nadita"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

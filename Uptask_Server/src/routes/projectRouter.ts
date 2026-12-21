@@ -1,0 +1,90 @@
+import { Router } from "express";
+import { body, param } from "express-validator";
+import { ProjectController } from "../controllers/projectController";
+import { TaskController } from "../controllers/taskController";
+import { handleInputErrors } from "../middleware/validation";
+import { projectExists } from "../middleware/project";
+import { taskExists, taskBelongsToProject } from "../middleware/task";
+import { taskStatus } from "../models/Task";
+
+const router = Router();
+
+const validateProjectId = param('id').isMongoId().withMessage('Invalid project ID');
+
+const validateProjectBody = [
+    body('projectName').notEmpty().withMessage('Project name is required'),
+    body('clientName').notEmpty().withMessage('Client name is required'),
+    body('description').notEmpty().withMessage('Description is required')
+];
+
+const validateTaskBody = [
+    body('name').notEmpty().withMessage('Task name is required'),
+    body('description').notEmpty().withMessage('Description is required')
+];
+
+router.get('/',
+    ProjectController.getAllProjects
+);
+
+router.post('/',
+    validateProjectBody,
+    handleInputErrors,
+    ProjectController.createProject
+);
+
+router.get('/:id',
+    validateProjectId,
+    handleInputErrors,
+    ProjectController.getProjectById
+);
+
+router.put('/:id',
+    validateProjectId,
+    validateProjectBody,
+    handleInputErrors,
+    ProjectController.updateProject
+);
+
+router.delete('/:id',
+    validateProjectId,
+    handleInputErrors,
+    ProjectController.deleteProject
+);
+
+router.param('projectID', projectExists);
+router.param('taskID', taskExists);
+router.param('taskID', taskBelongsToProject);
+
+router.post('/:projectID/tasks',
+    validateTaskBody,
+    handleInputErrors,
+    TaskController.createTask
+);
+
+router.get('/:projectID/tasks',
+    TaskController.getProjectTasks
+);
+
+router.get('/:projectID/tasks/:taskID',
+    TaskController.getTaskById
+);
+
+router.put('/:projectID/tasks/:taskID',
+    validateTaskBody,
+    handleInputErrors,
+    TaskController.updateTask
+);
+
+router.delete('/:projectID/tasks/:taskID',
+    TaskController.deleteTask
+);
+
+router.post('/:projectID/tasks/:taskID/status',
+    body('status')
+        .notEmpty().withMessage('Status is required')
+        .isIn(Object.values(taskStatus)).withMessage('Invalid status'),
+    handleInputErrors,
+    TaskController.updateStatus
+);
+
+export default router;
