@@ -2,6 +2,7 @@ import { Router } from "express";
 import { body, param } from "express-validator";
 import { ProjectController } from "../controllers/projectController";
 import { TaskController } from "../controllers/taskController";
+import { TeamController } from "../controllers/TeamController";
 import { handleInputErrors } from "../middleware/validation";
 import { projectExists, hasProjectAccess, isProjectManager } from "../middleware/project";
 import { taskExists, taskBelongsToProject } from "../middleware/task";
@@ -92,6 +93,35 @@ router.post('/:projectID/tasks/:taskID/status',
         .isIn(Object.values(taskStatus)).withMessage('Invalid status'),
     handleInputErrors,
     TaskController.updateStatus
+);
+
+router.post('/:projectID/team/find',
+    isProjectManager,
+    body('email')
+        .isEmail().withMessage('El email no es válido'),
+    handleInputErrors,
+    TeamController.findMemberByEmail
+);
+
+router.get('/:projectID/team',
+    isProjectManager,
+    TeamController.getProjectTeam
+);
+
+router.post('/:projectID/team',
+    isProjectManager,
+    body('id')
+        .isMongoId().withMessage('ID de usuario no válido'),
+    handleInputErrors,
+    TeamController.addMemberById
+);
+
+router.delete('/:projectID/team/:userID',
+    isProjectManager,
+    param('userID')
+        .isMongoId().withMessage('ID de usuario no válido'),
+    handleInputErrors,
+    TeamController.removeMemberById
 );
 
 export default router;

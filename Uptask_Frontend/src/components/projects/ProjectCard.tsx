@@ -43,9 +43,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          {canManage && (
+          {canManage ? (
             <span className="mb-1 inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-600 ring-1 ring-indigo-200">
               Manager
+            </span>
+          ) : (
+            <span className="mb-1 inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-600 ring-1 ring-emerald-200">
+              Colaborador
             </span>
           )}
           <p className="truncate text-xl font-bold text-gray-800">{project.projectName}</p>

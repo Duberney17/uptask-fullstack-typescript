@@ -3,7 +3,7 @@ import api from '@/lib/axios'
 import {
   createTaskResponseSchema,
   deleteTaskResponseSchema,
-  taskSchema,
+  taskDetailsSchema,
   updateTaskResponseSchema,
   type Project,
   type Task,
@@ -42,7 +42,7 @@ export async function getTaskById({ projectId, taskId }: GetTaskByIdParams) {
   try {
     const { data } = await api.get(`/projects/${projectId}/tasks/${taskId}`)
 
-    const result = taskSchema.safeParse(data)
+    const result = taskDetailsSchema.safeParse(data)
     if (!result.success) {
       throw new Error('La respuesta del servidor no es válida')
     }

@@ -36,8 +36,7 @@ export default function AddTaskModal() {
     onError: (error) => {
       toast.error(error.message)
     },
-    onSuccess: ({ message, task }) => {
-      console.log('Tarea creada:', task)
+    onSuccess: ({ message }) => {
       queryClient.invalidateQueries({ queryKey: ['project', projectId] })
       toast.success(message)
       closeModal()

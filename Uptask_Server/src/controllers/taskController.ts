@@ -1,4 +1,5 @@
 import { Request, Response } from "express";
+import { Types } from "mongoose";
 import Task from "../models/Task";
 
 export class TaskController {
@@ -30,7 +31,15 @@ export class TaskController {
     };
 
     static getTaskById = async (req: Request, res: Response) => {
-        res.status(200).json(req.task);
+        try {
+            const task = await Task.findById(req.task._id)
+                .populate({ path: 'completedBy.user', select: '_id name email' });
+
+            res.status(200).json(task);
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ error: 'Error getting the task' });
+        }
     };
 
     static updateTask = async (req: Request, res: Response) => {
@@ -64,6 +73,7 @@ export class TaskController {
     static updateStatus = async (req: Request, res: Response) => {
         try {
             req.task.status = req.body.status;
+            req.task.completedBy.push({ user: req.user!._id as Types.ObjectId, status: req.body.status });
             await req.task.save();
 
             res.status(200).json({ message: 'Estado de la tarea actualizado correctamente', task: req.task });

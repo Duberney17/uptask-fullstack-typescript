@@ -188,7 +188,7 @@
 - **Regla clave:** el backend protege (403); el frontend solo oculta botones.
 - **Conexiones:** usa `req.user` (sub-habilidad 19) y el usuario de `useAuth` (sub-habilidad 20).
 
-#### 22. Colaboración en equipo y permisos — FALTA
+#### 22. Colaboración en equipo y permisos — HECHO
 - **Para qué:** agregar o quitar colaboradores por email; los colaboradores ven el proyecto y cambian estados, pero no lo editan.
 - **Conceptos clave:** relación N a N (`project.team[]`) · buscar un usuario por email · permisos distintos para manager y colaborador · quién completó o cambió cada tarea (historial).
 - **Dónde se practica:** `routes` y `controllers` de equipo, vistas de equipo, `TaskDetailsModal` (historial).

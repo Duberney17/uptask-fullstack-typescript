@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeftIcon, PlusIcon, UserIcon } from '@heroicons/react/20/solid'
+import { ArrowLeftIcon, PlusIcon, UserIcon, UsersIcon } from '@heroicons/react/20/solid'
 import { getProjectById } from '@/api/ProjectAPI'
 import AddTaskModal from '@/components/tasks/AddTaskModal'
 import EditTaskModal from '@/components/tasks/EditTaskModal'
@@ -77,14 +77,23 @@ export default function ProjectDetailsView() {
         <h2 className="text-2xl sm:text-3xl font-black text-gray-800">Tareas</h2>
 
         {canEdit && (
-          <button
-            type="button"
-            onClick={() => setSearchParams({ newTask: 'true' })}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-purple-500 px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-purple-600 cursor-pointer"
-          >
-            <PlusIcon className="h-5 w-5" />
-            Agregar Tarea
-          </button>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link
+              to={`/projects/${data._id}/team`}
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-purple-600 shadow-sm ring-1 ring-purple-200 transition-colors hover:bg-purple-50"
+            >
+              <UsersIcon className="h-5 w-5" />
+              Colaboradores
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSearchParams({ newTask: 'true' })}
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-purple-500 px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-purple-600 cursor-pointer"
+            >
+              <PlusIcon className="h-5 w-5" />
+              Agregar Tarea
+            </button>
+          </div>
         )}
       </div>
 

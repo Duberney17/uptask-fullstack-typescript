@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import Project from "../models/Project";
 import Task from "../models/Task";
-import { isManager } from "../utils/project";
+import { hasAccess, isManager } from "../utils/project";
 
 export class ProjectController {
 
@@ -20,7 +20,12 @@ export class ProjectController {
 
     static getAllProjects = async (req: Request, res: Response) => {
         try {
-            const projects = await Project.find({ manager: req.user!._id }).populate('tasks');
+            const projects = await Project.find({
+                $or: [
+                    { manager: req.user!._id },
+                    { team: req.user!._id }
+                ]
+            }).populate('tasks');
 
             res.status(200).json(projects);
         } catch (error) {
@@ -39,7 +44,7 @@ export class ProjectController {
                 return;
             }
 
-            if (!isManager(project, req.user!._id)) {
+            if (!hasAccess(project, req.user!._id)) {
                 res.status(403).json({ error: 'No tienes acceso a este proyecto' });
                 return;
             }

@@ -54,6 +54,18 @@ export const taskSchema = z.object({
 
 export type Task = z.infer<typeof taskSchema>
 
+export const taskDetailsSchema = taskSchema.extend({
+  completedBy: z.array(
+    z.object({
+      _id: z.string(),
+      user: userSchema.nullable(),
+      status: taskStatusSchema,
+    })
+  ),
+})
+
+export type TaskDetails = z.infer<typeof taskDetailsSchema>
+
 export type TaskFormData = Pick<Task, 'name' | 'description'>
 
 export const createTaskResponseSchema = z.object({
@@ -101,3 +113,9 @@ export const updateProjectResponseSchema = z.object({
   message: z.string(),
   project: projectSchema,
 })
+
+export const teamMembersSchema = z.array(userSchema)
+
+export type TeamMember = User
+
+export type TeamMemberForm = Pick<Auth, 'email'>
