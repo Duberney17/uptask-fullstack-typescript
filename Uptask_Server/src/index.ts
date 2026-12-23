@@ -1,4 +1,7 @@
 import server from "./server";
+import { connectDB } from "./config/db";
+
+connectDB();
 
 const port = process.env.PORT || 7000;
 
