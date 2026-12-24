@@ -50,7 +50,7 @@ export class TeamController {
             }
 
             if (isTeamMember(req.project, user._id)) {
-                res.status(409).json({ error: 'El usuario ya es parte del equipo' });
+                res.status(200).json({ error: 'El usuario ya es parte del equipo' });
                 return;
             }
 
