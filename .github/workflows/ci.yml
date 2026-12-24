@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend:
+    name: Backend - pruebas y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Uptask_Server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Uptask_Server/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  frontend:
+    name: Frontend - lint y build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Uptask_Frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Uptask_Frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_API_URL: http://localhost:7000/api
+
+  docker:
+    name: Docker - construir imágenes
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t uptask-server ./Uptask_Server
+      - run: docker build --build-arg VITE_API_URL=http://localhost:7000/api -t uptask-frontend ./Uptask_Frontend
